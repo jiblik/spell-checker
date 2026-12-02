@@ -2147,9 +2147,15 @@ async function callClaude(apiKey, messages, temperature = 0.1, maxTokens = 2048,
     }
 
     const data = await res.json();
-    const result = data.content?.[0]?.text;
+    // Newer models (Haiku 5.5, etc.) may return a thinking block before the text
+    // block, so collect every text block instead of assuming content[0].
+    const result = (data.content || [])
+      .filter(b => b.type === 'text')
+      .map(b => b.text || '')
+      .join('')
+      .trim();
     if (!result) throw new Error('לא התקבלה תשובה מ-Claude. נסו שוב.');
-    return result.trim();
+    return result;
   }
 }
 
