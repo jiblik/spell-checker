@@ -2038,7 +2038,7 @@ async function callAI(messages, temperature = 0.1, maxTokens = 2048, retries = 3
     throw new Error('No API key');
   }
   if (provider === 'claude') return callClaude(apiKey, messages, temperature, maxTokens, retries, 'claude-sonnet-4-5');
-  if (provider === 'claude-haiku') return callClaude(apiKey, messages, temperature, maxTokens, retries, 'claude-haiku-4-5');
+  if (provider === 'claude-haiku') return callClaude(apiKey, messages, temperature, maxTokens, retries, 'claude-haiku-5-5');
   if (provider === 'gemini') return callGemini(apiKey, messages, temperature, maxTokens, retries);
   return callGroqRaw(apiKey, messages, temperature, maxTokens, retries);
 }
