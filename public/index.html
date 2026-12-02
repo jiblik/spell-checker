@@ -2103,9 +2103,13 @@ async function callClaude(apiKey, messages, temperature = 0.1, maxTokens = 2048,
   const body = {
     model,
     max_tokens: maxTokens,
-    temperature,
     messages: userMsgs.map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content })),
   };
+  // Newer Claude models (Haiku 5.5, Sonnet 5.5, etc.) reject non-default `temperature`.
+  // Only send it for older models that still accept it.
+  if (/^claude-(sonnet-4-5|haiku-4-5|opus-4)/.test(model)) {
+    body.temperature = temperature;
+  }
   // Use prompt caching: the system message (knowledge base + rules) is static
   // and gets cached for 5 minutes. Subsequent calls pay only 10% for cached tokens.
   if (system) {
